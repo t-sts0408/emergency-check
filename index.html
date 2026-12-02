@@ -53,12 +53,12 @@ td:last-child,th:last-child{text-align:right}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#06242a}}
 :root[data-theme="dark"] .btn{color:#06242a}
 .note{font-size:13px;color:var(--mu);margin:14px 4px}
-.L0{background:var(--nb);color:var(--n)}.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--sf);color:var(--ink);border-top:1px solid var(--ln);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}.chip{border-radius:8px;padding:6px 8px;font-size:13px;line-height:1.35;cursor:pointer}.chip b{display:block;font-size:12px;color:var(--ink)}.chip span{font-weight:700}.res h3{font-size:18px}.abc,section{scroll-margin-top:8px}.jcs td:last-child{text-align:left}.jcs td:first-child{white-space:nowrap;font-weight:700;width:3.2em}.jcs th{background:var(--nb);text-align:left}#pv{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}#pv[hidden]{display:none}.pvh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ln);background:var(--sf)}.pvb{flex:1;overflow:auto;padding:12px;background:var(--nb)}.pvb canvas{display:block;width:100%;max-width:720px;height:auto;margin:0 auto 12px;box-shadow:0 1px 6px rgba(0,0,0,.35);background:#fff}.pvf{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--sf);border-top:1px solid var(--ln)}.pvf .btn{margin-top:0}.paper{background:#fff;color:#111;max-width:720px;margin:0 auto;padding:18px;border-radius:6px;font-size:14px;line-height:1.6}.paper h2{font-size:16px;background:#e3eaed;color:#0b6e7a;padding:6px 10px;margin:18px 0 8px}.paper table{width:100%;border-collapse:collapse}.paper td,.paper th{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left}.paper td:last-child,.paper th:last-child{text-align:right}.paper p{margin:2px 0}#pa{display:none}@media print{@page{margin:14mm}body>*:not(#pa){display:none!important}body>#pa{display:block!important;padding:0}body{padding:0;background:#fff}.paper{max-width:none;padding:0;border-radius:0}}.nw td:first-child{white-space:nowrap;font-weight:700;vertical-align:top;width:6.5em}.nw td:last-child{text-align:left}.nw td{vertical-align:top}.obs{font-size:14px;margin:4px 0;color:var(--mu)}.pt summary{cursor:pointer;color:var(--ac);font-size:14px;padding:6px 0;min-height:36px}.pt ul,.act ul{margin:4px 0 0;padding-left:20px;font-size:14px}.act{margin-top:10px;border-radius:10px;padding:10px 12px;background:var(--rb);border-left:6px solid var(--r)}</style>
+.L0{background:var(--nb);color:var(--n)}.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--sf);color:var(--ink);border-top:1px solid var(--ln);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}.chip{border-radius:8px;padding:6px 8px;font-size:13px;line-height:1.35;cursor:pointer}.chip b{display:block;font-size:12px;color:var(--ink)}.chip span{font-weight:700}.res h3{font-size:18px}.abc,section{scroll-margin-top:8px}.jcs td:last-child{text-align:left}.jcs td:first-child{white-space:nowrap;font-weight:700;width:3.2em}.jcs th{background:var(--nb);text-align:left}#pv{height:100vh;height:100dvh;position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}#pv[hidden]{display:none}.pvh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ln);background:var(--sf)}.pvb{flex:1;overflow:auto;padding:12px;background:var(--nb)}.pvf{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--sf);border-top:1px solid var(--ln)}.pvf .btn{margin-top:0}.paper{background:#fff;color:#111;max-width:720px;margin:0 auto;padding:18px;border-radius:6px;font-size:14px;line-height:1.6;-webkit-user-select:text;user-select:text}.paper h2{font-size:16px;background:#e3eaed;color:#0b6e7a;padding:6px 10px;margin:18px 0 8px}.paper table{width:100%;border-collapse:collapse}.paper td,.paper th{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left}.paper td:last-child,.paper th:last-child{text-align:right}.paper p{margin:2px 0}.nw td:first-child{white-space:nowrap;font-weight:700;vertical-align:top;width:6.5em}.nw td:last-child{text-align:left}.nw td{vertical-align:top}.obs{font-size:14px;margin:4px 0;color:var(--mu)}.pt summary{cursor:pointer;color:var(--ac);font-size:14px;padding:6px 0;min-height:36px}.pt ul,.act ul{margin:4px 0 0;padding-left:20px;font-size:14px}.act{margin-top:10px;border-radius:10px;padding:10px 12px;background:var(--rb);border-left:6px solid var(--r)}</style>
 </head>
 <body>
 <header>
   <div><h1>在宅 急変チェック</h1><p>ABCDE・NEWS2・BE-FAST を、それぞれ独立して評価します</p></div>
-  <div style="display:flex;flex-direction:column;gap:6px"><button class="ghost" id="pdf2" type="button">記録保存</button><button class="ghost" id="reset" type="button">リセット</button></div>
+  <div style="display:flex;flex-direction:column;gap:6px"><button class="ghost" id="reset" type="button">リセット</button></div>
 </header>
 <main>
 <section id="s1">
@@ -135,22 +135,20 @@ td:last-child,th:last-child{text-align:right}
 </section>
 
 <section id="s5">
-  <h2>5. 記録の保存</h2>
-  <p class="hint">ABCDE、NEWS2、BE-FAST、報告文の記録をまとめて表示します。内容を確認してから、ブラウザの印刷機能でPDFとして保存できます。</p>
-  <button class="btn" id="pdf" type="button">全記録のプレビューを表示</button>
-  </section>
+  <h2>5. 全記録のプレビュー</h2>
+  <p class="hint">ABCDE、NEWS2、BE-FAST、報告文の記録を、まとめて確認します。</p>
+  <button class="btn" id="pvo" type="button">全記録のプレビューを表示</button>
+</section>
 
 <p class="note">ABCDEの観察項目と行動は、資料「一次評価（ABCDE）のポイントと行動」に基づきます。各ツールの判定は、それぞれの基準に沿った結果です。3つを合算した総合判定は出していません。事業所のマニュアルと主治医の指示、本人の意思（ACP・DNAR）を優先してください。NEWS2は英国王立内科医協会（RCP）のスコアで、原典の「病棟での対応」を、在宅向けに「看護師・主治医への連絡」「救急要請」と読み替えて表示しています。入力内容は保存されません。</p>
 </main>
-<div id="pv" hidden><div class="pvh"><b>PDFプレビュー</b><button class="ghost" id="pvc" type="button">閉じる</button></div><div class="pvb" id="pvb"></div><div class="pvf"><button class="btn" id="pvs" type="button">印刷／PDFとして保存</button><p class="hint" id="pvm" style="margin:6px 0 0"></p></div></div>
-
+<div id="pv" hidden><div class="pvh"><b>全記録のプレビュー</b><button class="ghost" id="pvc" type="button">閉じる</button></div><div class="pvb" id="pvb"></div><div class="pvf"><button class="btn" id="pvy" type="button">全文をコピー</button></div></div>
 <div class="bar" id="bar" role="status" aria-live="polite">
   <div class="chip L0" data-t="s1"><b>ABCDE</b><span id="c1">未評価</span></div>
   <div class="chip L0" data-t="s2"><b>NEWS2</b><span id="c2">未入力</span></div>
   <div class="chip L0" data-t="s3"><b>BE-FAST</b><span id="c3">未評価</span></div>
 </div>
 
-<div id="pa"></div>
 <script>
 const $=id=>document.getElementById(id);
 const JCS=`<details class="pt"><summary>JCS（Japan Coma Scale）を見る</summary><table class="jcs"><tr><th colspan="2">Ⅰ 刺激しなくても覚醒している（1桁）</th></tr><tr><td>1</td><td>だいたい意識清明だが、今ひとつはっきりしない</td></tr><tr><td>2</td><td>見当識障害がある（時・人・場所）</td></tr><tr><td>3</td><td>自分の名前・生年月日が言えない</td></tr><tr><th colspan="2">Ⅱ 刺激すると覚醒する（2桁）刺激をやめると眠り込む</th></tr><tr><td>10</td><td>普通の呼びかけで、容易に開眼する</td></tr><tr><td>20</td><td>大きな声、または体を揺さぶることで開眼する</td></tr><tr><td>30</td><td>痛み刺激を加えつつ呼びかけを繰り返すと、かろうじて開眼する</td></tr><tr><th colspan="2">Ⅲ 刺激しても覚醒しない（3桁）</th></tr><tr><td>100</td><td>痛み刺激に対し、払いのけるような動作をする</td></tr><tr><td>200</td><td>痛み刺激で少し手足を動かしたり、顔をしかめる</td></tr><tr><td>300</td><td>痛み刺激に反応しない</td></tr></table><p class="sub">付記：R 不穏、I 失禁、A 自発性喪失（例：100-I）</p></details>`;
@@ -280,35 +278,35 @@ document.querySelectorAll(".nx").forEach(b=>b.addEventListener("click",()=>abNex
 [["tm",()=>go("s4","bg")],["bg",()=>$("ts").focus()],["ts",()=>$("ot").focus()],["ot",()=>$("as").focus()],["as",()=>$("as").blur()]].forEach(([id,fn])=>{$(id).setAttribute("enterkeyhint",id==="as"?"done":"next");$(id).addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();fn()}})});
 
 function buildItems(){
-  const it=[],T=(t,o)=>it.push(Object.assign({k:"t",t},o||{})),H1=t=>it.push({k:"h",t});
+  const it=[],T=(t,o)=>it.push(Object.assign({k:"t",t},o||{})),H1=t=>it.push({k:"h",t}),GP=h=>it.push({k:"g",h});
   const RED="#b3001b";
-  T("在宅 急変チェック 記録",{size:40,bold:1,gap:6});
-  T("作成日時："+new Date().toLocaleString("ja-JP",{dateStyle:"long",timeStyle:"short"}),{size:23,color:"#555",gap:16});
+  T("在宅 急変チェック 記録",{size:40,bold:1});
+  T("作成日時："+new Date().toLocaleString("ja-JP",{dateStyle:"long",timeStyle:"short"}),{size:23,color:"#555"});
   H1("1. ABCDE");
-  const h1=$("o1").querySelector("h3");T(h1?h1.textContent:"ABCDE：未評価",{bold:1,size:27,gap:8});
+  const h1=$("o1").querySelector("h3");T(h1?h1.textContent:"ABCDE：未評価",{bold:1,size:27});
   const abAll=[...document.querySelectorAll(".ab:checked")].map(e=>e.value);
   G.forEach(g=>{
     const f=abAll.filter(v=>v[0]===g.k).map(v=>v.slice(2)),ok=document.querySelector('.ok[data-k="'+g.k+'"]').checked;
     T(g.k+"　"+g.n+"：　"+(f.length?"問題あり":ok?"問題なし":"未確認"),{bold:1,size:27,color:f.length?RED:"#111"});
     f.forEach(x=>T("・"+x,{indent:28}));
     if(f.length){T("行動",{indent:28,bold:1,size:24,color:RED});g.a.forEach(x=>T("－ "+x,{indent:48,size:23}))}
-    it.push({k:"g",h:12});
+    GP(12);
   });
   H1("2. NEWS2");
   const rows=[...$("tbl").rows].map(r=>[...r.cells].map(c=>c.textContent.trim()));
   if(rows.length)rows.forEach((r,i)=>it.push({k:"row",c:r.length===3?r:[r[0],"",r[1]],bold:i===0||i===rows.length-1}));else T("入力なし");
-  it.push({k:"g",h:10});
+  GP(10);
   const rh=$("o2out").querySelector("h3");if(rh)T(rh.textContent,{bold:1,size:27});
-  $("o2out").querySelectorAll("p").forEach(p=>T(p.textContent,{size:23,indent:0}));
-  it.push({k:"g",h:12});
+  $("o2out").querySelectorAll("p").forEach(p=>T(p.textContent,{size:23}));
+  GP(12);
   H1("3. BE-FAST");
   T(last.bf.length?"陽性（脳卒中の疑い）":neg?"陰性":"未評価",{bold:1,size:27,color:last.bf.length?RED:"#111"});
   last.bf.forEach(x=>T("・"+x,{indent:28}));
   T("最終健常確認時刻："+($("tm").value||"未入力"));
-  it.push({k:"g",h:12});
+  GP(12);
   H1("4. 報告文（SBAR）");
   T($("sbar").value||"（未作成）");
-  it.push({k:"g",h:16});
+  GP(16);
   T("本記録は診断ではなく、判断を助ける目安です。事業所のマニュアルと主治医の指示、本人の意思（ACP・DNAR）を優先してください。",{size:21,color:"#666"});
   return it;
 }
@@ -323,15 +321,13 @@ function renderHtml(it){
     h+='<p style="font-size:'+Math.round((o.size||25)*0.56)+'px;'+(o.bold?"font-weight:700;":"")+(o.color?"color:"+o.color+";":"")+(o.indent?"margin-left:"+Math.round(o.indent/2.2)+"px;":"")+'">'+esc(o.t).replace(/\n/g,"<br>")+"</p>"}
   ct();return h;
 }
-function openPreview(){
-  const h='<div class="paper">'+renderHtml(buildItems())+"</div>";
-  $("pvb").innerHTML=h;$("pa").innerHTML=h;
-  $("pvm").textContent="Android：送信先を「PDFに保存」にします。iPhone：印刷画面でプレビューを2本指で広げ、共有から「ファイルに保存」を選びます。";
-  $("pv").hidden=false;$("pvb").scrollTop=0;
-}
-["pdf","pdf2"].forEach(id=>$(id).addEventListener("click",openPreview));
-$("pvs").addEventListener("click",()=>{try{window.print()}catch(e){$("pvm").textContent="この環境では印刷できません。ブラウザで開いてください。"}});
-$("pvc").addEventListener("click",()=>{$("pv").hidden=true;$("pvb").innerHTML="";$("pa").innerHTML=""});
+function itemsToText(it){return it.map(o=>o.k==="t"?o.t:o.k==="h"?"\n■ "+o.t:o.k==="row"?o.c.join("　"):"").join("\n").replace(/\n{3,}/g,"\n\n")}
+let ITEMS=[];
+$("pvo").addEventListener("click",()=>{ITEMS=buildItems();$("pvb").innerHTML='<div class="paper">'+renderHtml(ITEMS)+"</div>";$("pv").hidden=false;$("pvb").scrollTop=0;$("pvy").textContent="全文をコピー"});
+$("pvc").addEventListener("click",()=>{$("pv").hidden=true;$("pvb").innerHTML=""});
+$("pvy").addEventListener("click",async()=>{const t=itemsToText(ITEMS),b=$("pvy");let ok=false;
+  try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();ok=document.execCommand("copy");a.remove()}catch(e2){}}
+  b.textContent=ok?"コピーしました":"コピーできません。文字を長押しして選んでください";setTimeout(()=>b.textContent="全文をコピー",2500)});
 calc();
 </script>
 </body>
