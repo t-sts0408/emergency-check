@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>在宅 急変チェック</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap">
+<style>
+:root{--bg:#eef3f4;--sf:#fff;--ink:#14242b;--mu:#566a72;--ln:#d3dde1;--ac:#0b6e7a;
+--g:#1f7a4d;--gb:#dff3e8;--y:#8a6500;--yb:#fff1c2;--o:#b84a0a;--ob:#ffe2cf;--r:#c4162a;--rb:#ffdadd;--n:#5b6b72;--nb:#e3eaed;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d181c;--sf:#16252b;--ink:#e7f0f2;--mu:#9bb0b8;--ln:#2a3f47;--ac:#4cc3d1;
+--g:#5fd394;--gb:#16392a;--y:#f0c64a;--yb:#3b3210;--o:#ff9a5c;--ob:#40220f;--r:#ff6b78;--rb:#431a20;--n:#a9b9bf;--nb:#22343a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d181c;--sf:#16252b;--ink:#e7f0f2;--mu:#9bb0b8;--ln:#2a3f47;--ac:#4cc3d1;
+--g:#5fd394;--gb:#16392a;--y:#f0c64a;--yb:#3b3210;--o:#ff9a5c;--ob:#40220f;--r:#ff6b78;--rb:#431a20;--n:#a9b9bf;--nb:#22343a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "BIZ UDPGothic","Hiragino Sans","Noto Sans JP",sans-serif;padding-bottom:110px;-webkit-text-size-adjust:100%}
+header{padding:18px 16px 6px;display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+h1{font-size:22px;margin:0;line-height:1.3}
+header p{margin:2px 0 0;color:var(--mu);font-size:14px}
+button{font:inherit;cursor:pointer}
+.ghost{border:1px solid var(--ln);background:var(--sf);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:40px}
+main{padding:0 12px;max-width:640px;margin:0 auto}
+section{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:14px;margin:12px 0}
+h2{font-size:17px;margin:0 0 2px}
+.hint{margin:0 0 10px;color:var(--mu);font-size:14px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 10px;border:1px solid var(--ln);border-radius:10px;margin-top:8px;min-height:48px}
+.chk input{width:24px;height:24px;flex:none;margin-top:2px;accent-color:var(--ac)}
+.chk:has(input:checked){background:var(--yb);border-color:var(--y)}
+section.red .chk:has(input:checked){background:var(--rb);border-color:var(--r)}
+section.red{border-left:6px solid var(--r)}
+section.yel{border-left:6px solid var(--y)}
+.abc{border-top:1px solid var(--ln);margin-top:14px;padding-top:12px}.abc h3{margin:0;font-size:17px}.abc h3 i{display:inline-block;width:30px;height:30px;line-height:30px;text-align:center;border-radius:8px;background:var(--ac);color:#fff;font-style:normal;margin-right:8px}.sub{font-size:13px;color:var(--mu);margin:10px 0 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label.f{display:block;font-size:14px;color:var(--mu)}
+label.f b{display:block;color:var(--ink);font-size:15px}
+input[type=number],select,textarea,input[type=text]{width:100%;font:inherit;font-size:18px;padding:10px;border:1px solid var(--ln);border-radius:8px;background:var(--bg);color:var(--ink);min-height:48px}
+textarea{font-size:15px;line-height:1.55}
+.full{grid-column:1/-1}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));border-top:3px solid currentColor;display:flex;gap:12px;align-items:center;background:var(--nb);color:var(--n)}
+.bar .lv{font-size:20px;font-weight:700;line-height:1.2;white-space:nowrap}
+.bar .tx{font-size:14px;line-height:1.4;flex:1;color:var(--ink)}
+.bar .sc{font-size:13px;color:inherit;white-space:nowrap;text-align:right}
+.L1{background:var(--gb);color:var(--g)}.L2{background:var(--yb);color:var(--y)}.L3{background:var(--ob);color:var(--o)}.L4{background:var(--rb);color:var(--r)}
+.res{border-radius:10px;padding:12px;margin-bottom:10px}
+.res h3{margin:0 0 4px;font-size:19px}
+.res p{margin:4px 0}
+ul.why{margin:6px 0 0;padding-left:20px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:8px}
+td,th{padding:5px 6px;border-bottom:1px solid var(--ln);text-align:left}
+td:last-child,th:last-child{text-align:right}
+.btn{width:100%;min-height:50px;border:0;border-radius:10px;background:var(--ac);color:#fff;font-weight:700;margin-top:8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{color:#06242a}}
+:root[data-theme="dark"] .btn{color:#06242a}
+.note{font-size:13px;color:var(--mu);margin:14px 4px}
+.L0{background:var(--nb);color:var(--n)}.bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;background:var(--sf);color:var(--ink);border-top:1px solid var(--ln);padding:8px 8px calc(8px + env(safe-area-inset-bottom,0px))}.chip{border-radius:8px;padding:6px 8px;font-size:13px;line-height:1.35;cursor:pointer}.chip b{display:block;font-size:12px;color:var(--ink)}.chip span{font-weight:700}.res h3{font-size:18px}.abc,section{scroll-margin-top:8px}.jcs td:last-child{text-align:left}.jcs td:first-child{white-space:nowrap;font-weight:700;width:3.2em}.jcs th{background:var(--nb);text-align:left}#pv{position:fixed;inset:0;z-index:30;background:var(--bg);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top,0px)}#pv[hidden]{display:none}.pvh{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid var(--ln);background:var(--sf)}.pvb{flex:1;overflow:auto;padding:12px;background:var(--nb)}.pvb canvas{display:block;width:100%;max-width:720px;height:auto;margin:0 auto 12px;box-shadow:0 1px 6px rgba(0,0,0,.35);background:#fff}.pvf{padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--sf);border-top:1px solid var(--ln)}.pvf .btn{margin-top:0}.paper{background:#fff;color:#111;max-width:720px;margin:0 auto;padding:18px;border-radius:6px;font-size:14px;line-height:1.6}.paper h2{font-size:16px;background:#e3eaed;color:#0b6e7a;padding:6px 10px;margin:18px 0 8px}.paper table{width:100%;border-collapse:collapse}.paper td,.paper th{border-bottom:1px solid #ccc;padding:4px 6px;text-align:left}.paper td:last-child,.paper th:last-child{text-align:right}.paper p{margin:2px 0}#pa{display:none}@media print{@page{margin:14mm}body>*:not(#pa){display:none!important}body>#pa{display:block!important;padding:0}body{padding:0;background:#fff}.paper{max-width:none;padding:0;border-radius:0}}.nw td:first-child{white-space:nowrap;font-weight:700;vertical-align:top;width:6.5em}.nw td:last-child{text-align:left}.nw td{vertical-align:top}.obs{font-size:14px;margin:4px 0;color:var(--mu)}.pt summary{cursor:pointer;color:var(--ac);font-size:14px;padding:6px 0;min-height:36px}.pt ul,.act ul{margin:4px 0 0;padding-left:20px;font-size:14px}.act{margin-top:10px;border-radius:10px;padding:10px 12px;background:var(--rb);border-left:6px solid var(--r)}</style>
+</head>
+<body>
+<header>
+  <div><h1>在宅 急変チェック</h1><p>ABCDE・NEWS2・BE-FAST を、それぞれ独立して評価します</p></div>
+  <div style="display:flex;flex-direction:column;gap:6px"><button class="ghost" id="pdf2" type="button">記録保存</button><button class="ghost" id="reset" type="button">リセット</button></div>
+</header>
+<main>
+<section id="s1">
+  <h2>1. ABCDE</h2>
+  <p class="hint">A から E の順に観察し、当てはまる所見をチェックします。数値は測りません。所見を選ぶと、その項目の「行動」が表示されます。</p>
+  <div id="abcde"></div>
+  <div id="o1" style="margin-top:10px"></div>
+</section>
+
+<section id="s2">
+  <h2>2. NEWS2</h2>
+  <p class="hint">測れた項目を入力します。点数と、点数ごとの対応が出ます。</p>
+  <details class="pt"><summary>NEWS2の説明とスコア表を見る</summary>
+  <p style="font-size:14px;margin:6px 0">NEWS2（National Early Warning Score 2）は、英国王立内科医協会（RCP）が2017年に改訂した早期警告スコアです。呼吸数、SpO₂、酸素投与、収縮期血圧、脈拍、意識、体温の7項目を0〜3点で採点し、合計点で急性増悪のリスクを判断します。</p>
+  <p class="sub"><b>スコア表（項目ごとの点数）</b></p>
+  <table class="nw">
+  <tr><td>呼吸数<br>（回/分）</td><td>0点：12〜20<br>1点：9〜11<br>2点：21〜24<br>3点：8以下、25以上</td></tr>
+  <tr><td>SpO₂<br>スケール1<br>（%）</td><td>0点：96以上<br>1点：94〜95<br>2点：92〜93<br>3点：91以下</td></tr>
+  <tr><td>SpO₂<br>スケール2<br>（%）</td><td>0点：88〜92（室内気なら93以上も）<br>1点：86〜87、酸素投与中の93〜94<br>2点：84〜85、酸素投与中の95〜96<br>3点：83以下、酸素投与中の97以上</td></tr>
+  <tr><td>酸素投与</td><td>0点：室内気<br>2点：酸素投与あり</td></tr>
+  <tr><td>収縮期血圧<br>（mmHg）</td><td>0点：111〜219<br>1点：101〜110<br>2点：91〜100<br>3点：90以下、220以上</td></tr>
+  <tr><td>脈拍<br>（回/分）</td><td>0点：51〜90<br>1点：41〜50、91〜110<br>2点：111〜130<br>3点：40以下、131以上</td></tr>
+  <tr><td>意識</td><td>0点：A（清明）<br>3点：C（新たに生じた混乱・意識混濁、せん妄を含む）、V、P、U</td></tr>
+  <tr><td>体温<br>（℃）</td><td>0点：36.1〜38.0<br>1点：35.1〜36.0、38.1〜39.0<br>2点：39.1以上<br>3点：35.0以下</td></tr>
+  </table>
+  <p class="sub"><b>合計点と対応</b></p>
+  <table class="nw">
+  <tr><td>0点</td><td>低リスク。最低12時間ごとに再測定します。</td></tr>
+  <tr><td>1〜4点</td><td>低リスク。最低4〜6時間ごとに再測定し、看護師が対応を判断します。</td></tr>
+  <tr><td>1項目で3点</td><td>低〜中リスク。至急の評価が必要です。</td></tr>
+  <tr><td>5〜6点</td><td>中リスク。至急の評価（急性期の評価ができる医師の診察）が必要です。</td></tr>
+  <tr><td>7点以上</td><td>高リスク。緊急対応です。救急要請と、高次医療機関への搬送を検討します。</td></tr>
+  </table>
+  <p class="sub">補足</p>
+  <ul style="margin:4px 0 0;padding-left:20px;font-size:14px">
+  <li>SpO₂のスケール2は、医師が目標SpO₂を88〜92%と指示している方（COPDなど）にだけ使います。</li>
+  <li>点数が低くても、気がかりな変化があれば報告します。点数は診断ではなく、判断の目安です。</li>
+  <li>1回の点数だけでなく、前回からの変化の傾向も見ます。</li>
+  <li>原典の「病棟での対応」は、在宅向けに「看護師・主治医への連絡」「救急要請」と読み替えています。</li>
+  </ul></details>
+  <div class="grid">
+    <label class="f"><b>呼吸数（回/分）</b><input id="rr" type="number" inputmode="numeric" placeholder="例 18"></label>
+    <label class="f"><b>SpO₂（%）</b><input id="sp" type="number" inputmode="numeric" placeholder="例 96"></label>
+    <label class="f"><b>酸素</b><select id="o2"><option value="0">室内気</option><option value="1">酸素投与中</option></select></label>
+    <label class="f"><b>収縮期血圧（mmHg）</b><input id="sbp" type="number" inputmode="numeric" placeholder="例 120"></label>
+    <label class="f"><b>脈拍（回/分）</b><input id="hr" type="number" inputmode="numeric" placeholder="例 80"></label>
+    <label class="f"><b>体温（℃）</b><input id="bt" type="number" inputmode="decimal" step="0.1" placeholder="例 36.5"></label>
+    <label class="f full"><b>意識（ACVPU）</b><select id="cs"><option value="">未選択</option><option value="0">A：清明</option><option value="3">C：新たに生じた混乱・意識混濁（せん妄を含む）</option><option value="3">V：声かけに反応</option><option value="3">P：痛みに反応</option><option value="3">U：反応なし</option></select></label>
+    <label class="chk full"><input type="checkbox" id="copd"><span>SpO₂ スケール2を使う（医師が目標SpO₂ 88〜92%と指示している場合のみ）</span></label>
+  </div>
+  <div id="o2out" style="margin-top:12px"></div>
+  <table id="tbl"></table>
+</section>
+
+<section id="s3" class="red">
+  <h2>3. BE-FAST</h2>
+  <p class="hint">普段と比べて「突然」出た症状だけを選びます。もともとの麻痺は含めません。</p>
+  <div id="bef"></div>
+  <label class="f" style="margin-top:10px"><b>T：最終健常確認時刻（最後に普段どおりだった時刻）</b><input id="tm" type="text" placeholder="例 今日 8:30 朝食時"></label>
+  <div id="o3" style="margin-top:12px"></div>
+</section>
+
+<section id="s4">
+  <h2>4. 報告文（SBAR）</h2>
+  <p class="hint">評価結果から、医師にそのまま読み上げられる文章を作ります。状況、背景、評価、提案の順です。氏名は入力せず、イニシャルか年代にしてください。</p>
+  <div class="grid">
+    <label class="f full"><b>年齢・性別・既往・内服（抗凝固薬、在宅酸素、透析など）</b><input id="bg" type="text" placeholder="例 80代男性 心不全 ワルファリン内服"></label>
+    <label class="f full"><b>気づいた時刻・経過</b><input id="ts" type="text" placeholder="例 10:20 訪問時に呼吸が速い"></label>
+    <label class="f full"><b>その他の情報（普段の状態、皮膚の状態、酸素量など）</b><input id="ot" type="text" placeholder="例 在宅酸素2L、皮膚は湿潤"></label>
+    <label class="f full"><b>看護師としての考え（空欄でも作成されます）</b><input id="as" type="text" placeholder="例 心不全の悪化のようです"></label>
+  </div>
+  <textarea id="sbar" rows="14" style="margin-top:10px"></textarea>
+  <button class="btn" id="copy" type="button">報告文をコピー</button>
+</section>
+
+<section id="s5">
+  <h2>5. 記録の保存</h2>
+  <p class="hint">ABCDE、NEWS2、BE-FAST、報告文の記録をまとめて表示します。内容を確認してから、ブラウザの印刷機能でPDFとして保存できます。</p>
+  <button class="btn" id="pdf" type="button">全記録のプレビューを表示</button>
+  </section>
+
+<p class="note">ABCDEの観察項目と行動は、資料「一次評価（ABCDE）のポイントと行動」に基づきます。各ツールの判定は、それぞれの基準に沿った結果です。3つを合算した総合判定は出していません。事業所のマニュアルと主治医の指示、本人の意思（ACP・DNAR）を優先してください。NEWS2は英国王立内科医協会（RCP）のスコアで、原典の「病棟での対応」を、在宅向けに「看護師・主治医への連絡」「救急要請」と読み替えて表示しています。入力内容は保存されません。</p>
+</main>
+<div id="pv" hidden><div class="pvh"><b>PDFプレビュー</b><button class="ghost" id="pvc" type="button">閉じる</button></div><div class="pvb" id="pvb"></div><div class="pvf"><button class="btn" id="pvs" type="button">印刷／PDFとして保存</button><p class="hint" id="pvm" style="margin:6px 0 0"></p></div></div>
+
+<div class="bar" id="bar" role="status" aria-live="polite">
+  <div class="chip L0" data-t="s1"><b>ABCDE</b><span id="c1">未評価</span></div>
+  <div class="chip L0" data-t="s2"><b>NEWS2</b><span id="c2">未入力</span></div>
+  <div class="chip L0" data-t="s3"><b>BE-FAST</b><span id="c3">未評価</span></div>
+</div>
+
+<div id="pa"></div>
+<script>
+const $=id=>document.getElementById(id);
+const JCS=`<details class="pt"><summary>JCS（Japan Coma Scale）を見る</summary><table class="jcs"><tr><th colspan="2">Ⅰ 刺激しなくても覚醒している（1桁）</th></tr><tr><td>1</td><td>だいたい意識清明だが、今ひとつはっきりしない</td></tr><tr><td>2</td><td>見当識障害がある（時・人・場所）</td></tr><tr><td>3</td><td>自分の名前・生年月日が言えない</td></tr><tr><th colspan="2">Ⅱ 刺激すると覚醒する（2桁）刺激をやめると眠り込む</th></tr><tr><td>10</td><td>普通の呼びかけで、容易に開眼する</td></tr><tr><td>20</td><td>大きな声、または体を揺さぶることで開眼する</td></tr><tr><td>30</td><td>痛み刺激を加えつつ呼びかけを繰り返すと、かろうじて開眼する</td></tr><tr><th colspan="2">Ⅲ 刺激しても覚醒しない（3桁）</th></tr><tr><td>100</td><td>痛み刺激に対し、払いのけるような動作をする</td></tr><tr><td>200</td><td>痛み刺激で少し手足を動かしたり、顔をしかめる</td></tr><tr><td>300</td><td>痛み刺激に反応しない</td></tr></table><p class="sub">付記：R 不穏、I 失禁、A 自発性喪失（例：100-I）</p></details>`;
+const G=[
+{k:"A",n:"気道 Airway",o:"気道閉塞／発声の有無／シーソー呼吸／ストライダー",
+ p:["気道の開通性は、呼吸状態を「見て」、呼吸の音を「聴いて」、空気の流れを「感じて」評価します。","発声があれば、気道は開通していると判断します。","ゴロゴロ音や狭窄音があれば、気道狭窄・閉塞の恐れがあります。","気道閉塞は、即座に心停止に陥ります。"],
+ i:["発声がない（声が出せない）","ゴロゴロ音・狭窄音（ストライダー）がある","シーソー呼吸（吸気時に胸が凹み、お腹が膨らむ）がある","気道閉塞が疑われる（空気の流れを感じない）","吐物・異物が口腔内にある","頸部の腫れがある"],
+ a:["気道確保：頭部後屈顎先挙上法（外傷が疑われる場合は下顎挙上法）","吸引：1回の吸引は10秒以内","異物除去","舌根沈下や頸部の腫れなどで、手技での気道確保が困難な場合は、気管挿管の適応","在宅では、高度な措置が必要な緊急事態は直ちに救急要請（ただし方針を考慮）"]},
+{k:"B",n:"呼吸 Breathing",o:"呼吸数／異常呼吸／気管偏位／頸静脈の怒張／呼吸音／SpO₂／頸部から胸部の観察",
+ p:["頻呼吸は、重症度を示す重要な指標です。","呼吸のリズム、パターン、努力呼吸の有無を把握します。","呼吸の速さは入院死亡率と高い相関があり、呼吸が速いことは心停止と相関します。","呼吸状態は SpO₂ だけで評価しません（呼吸回数で代償されている可能性や、心拍数と不一致な数値があります）。"],
+ i:["頻呼吸（呼吸が速い）","努力呼吸がある","呼吸のリズム・パターンの異常（異常呼吸）","呼吸音の異常","気管偏位がある","頸静脈の怒張がある","酸素投与でも低酸素が改善しない","自発呼吸が十分でない"],
+ a:["事前に在宅酸素を設置していれば、酸素投与・調整","酸素投与でも低酸素が改善しない場合、または自発呼吸が十分でない場合は、自宅にバッグバルブマスク（BVM）があれば補助換気（ただし方針を考慮）","換気の目安：成人は6秒に1回（1分間に10回）、小児・乳児は2〜3秒に1回（1分間に20〜30回）"]},
+{k:"C",n:"循環 Circulation",o:"血圧／脈圧／脈拍数／リズム／四肢の冷感／蒼白／橈骨動脈の触知程度／尿量／意識状態（脳血流の指標として）",
+ p:["ショックを早期に認識することが重要です（皮膚、脈圧、意識レベルなどの所見から認知）。","高齢者は、自律神経の調節障害のため、血圧の変動が大きくなります。","血圧変動の判断の指標として、日々の訪問時の動向や血圧手帳を確認します。","平常値が分かれば、現在のストレス状態を加味した上で、今の血圧が異常かをチェックします。"],
+ i:["蒼白（ショックの5P）","虚脱（ショックの5P）","冷汗（ショックの5P）","脈拍不触（ショックの5P）","呼吸不全（ショックの5P）","脈拍が極端に速い","脈拍が極端に遅い","極端な不整","四肢が冷たい","橈骨動脈の触れが弱い","血圧が普段と大きく違う","尿量が減っている"],
+ a:["血圧値で安心しない：ショックの5P（蒼白・虚脱・冷汗・脈拍不触・呼吸不全）は緊急","方針がすでに決まっていれば、指示どおりに行動","方針が決まっていなければ、すぐに医師へ報告、または救急要請の判断","状況に応じて衣類を取り除いて外表を観察し、体温を測定、保温に努める（低体温を予防）"]},
+{k:"D",n:"中枢神経障害 Disability",o:"意識レベル／瞳孔所見（瞳孔の左右差・対光反射・共同偏視）／四肢の麻痺",x:JCS,
+ p:["障害の程度を、一定の基準（JCS）で評価します（誰が見ても同じ物差し）。","見当識は、時・人・場所の3項目で確認します。","D の状態は、A・B・C の影響を強く受けます。"],
+ i:["意識レベルの低下（JCS 30以上）","意識レベルが急激に悪化","見当識障害（時・人・場所）","瞳孔の異常（左右差、対光反射の消失、共同偏視）","四肢の麻痺（突然の片麻痺、進行する片麻痺）","クッシング現象（高血圧を伴う徐脈）","低血糖（血糖測定で確認）"],
+ a:["JCS 30以上の場合、意識レベルが急激に悪化した場合は、特に注意","瞳孔不同、クッシング現象（高血圧を伴う徐脈）、進行する片麻痺は、切迫する「脳ヘルニア徴候」","突然の片麻痺、意識レベルの低下が出現した場合は、脳卒中を疑う（下の BE-FAST を確認）","意識障害は低血糖でも起こるため、血糖測定器があれば必ず血糖測定を実施"]},
+{k:"E",n:"脱衣と外表・体温 Exposure",o:"低体温／高体温／発熱／外観（出血など）",
+ p:["低体温は、凝固異常から出血傾向を助長し、代謝性アシドーシスを経て、生命の危機につながります。","高体温は、さまざまな細胞の機能障害を起こします。","麻痺側の腋窩は、0.5℃程度低くなります。","外傷や出血があれば、生命に関わるものであるかを認識します。"],
+ i:["低体温","高体温・発熱","外傷や出血がある（生命に関わる可能性）"],
+ a:["自宅にある物を活用し、A〜D のプロセスと同時に進める","低体温であれば、保温に努める（表面加温によって血管が拡張し、血圧が下がることも視野に）","発熱があれば、必要に応じて冷却"]}];
+const BF=["B（Balance）突然のふらつき、立てない、歩けない","E（Eyes）突然の視野欠損、物が二重に見える、片目が見えない","F（Face）顔のゆがみ（笑顔で左右差）","A（Arm）腕の脱力（両腕を10秒挙げ、片方が下がる）","S（Speech）ろれつが回らない、言葉が出ない、話が通じない"];
+const mk=(a,c,p)=>a.map(t=>`<label class="chk"><input type="checkbox" class="${c}" value="${p}${t}"><span>${t}</span></label>`).join("");
+$("abcde").innerHTML=G.map(g=>`<div class="abc" id="ab${g.k}"><h3><i>${g.k}</i>${g.n}</h3><p class="obs"><b>観察：</b>${g.o}</p><details class="pt"><summary>ポイントを見る</summary><ul>${g.p.map(x=>"<li>"+x+"</li>").join("")}</ul></details>${g.x||""}<p class="sub">当てはまる所見</p>${mk(g.i,"ab",g.k+"：")}<label class="chk"><input type="checkbox" class="ok" data-k="${g.k}"><span><b>${g.k}：問題なし</b></span></label><div class="act" id="act${g.k}" hidden><b>行動</b><ul>${g.a.map(x=>"<li>"+x+"</li>").join("")}</ul></div><button class="ghost nx" type="button" data-k="${g.k}" style="width:100%;margin-top:8px">${g.k}の確認は以上 → 次へ</button></div>`).join("");
+$("bef").innerHTML=mk(BF,"bf","");
+const num=id=>{const v=parseFloat($(id).value);return isNaN(v)?null:v};
+const sc=(v,t)=>{for(const[m,s]of t)if(v<=m)return s;return t[t.length-1][1]};
+const INF=1e9;
+const CS=["A 清明","C 新たに生じた混乱・意識混濁（せん妄を含む）","V 声かけに反応","P 痛みに反応","U 反応なし"];
+let last={};
+function chip(id,cls,t){const c=$(id);c.textContent=t;c.parentElement.className="chip "+cls}
+function calc(){
+  /* ABCDE */
+  const ab=[...document.querySelectorAll(".ab:checked")].map(e=>e.value);
+  const letters=[...new Set(ab.map(t=>t[0]))];
+  const okL=[...document.querySelectorAll(".ok:checked")].map(e=>e.dataset.k);
+  const pending=["A","B","C","D","E"].filter(k=>!letters.includes(k)&&!okL.includes(k));
+  G.forEach(g=>{$("act"+g.k).hidden=!letters.includes(g.k)});
+  let a;
+  if(ab.length){a={cls:"L4",t:"問題あり："+letters.join("・"),
+    h:`<div class="res L4"><h3>ABCDE：問題あり（${letters.join("・")}）</h3><p>ABCDE の原則：問題を見つけたら、その場で対応し、応援・救急要請を検討します。各項目に表示された「行動」を確認し、対応したら、最初の A から再評価します。</p><ul class="why">${ab.map(t=>"<li>"+t+"</li>").join("")}</ul>${pending.length?'<p class="hint">未確認：'+pending.join("・")+"</p>":""}</div>`}}
+  else if(okL.length===5)a={cls:"L1",t:"所見なし",h:`<div class="res L1"><h3>ABCDE：所見なし</h3><p>A〜E のすべてで問題なしを確認しました。状態が変わったら再評価します。</p></div>`};
+  else a={cls:"L0",t:okL.length?"確認中 "+okL.length+"/5":"未評価",h:'<p class="hint">A〜E それぞれで、所見をチェックするか「問題なし」を選んでください。'+(okL.length?"未確認："+pending.join("・"):"")+'</p>'};
+  $("o1").innerHTML=a.h;chip("c1",a.cls,a.t);
+  /* NEWS2 */
+  const o2=$("o2").value==="1",copd=$("copd").checked,cs=$("cs").value;
+  const v={rr:num("rr"),sp:num("sp"),sbp:num("sbp"),hr:num("hr"),bt:num("bt")};
+  const rows=[],miss=[];let total=0,max=0,n=0;
+  const add=(name,val,unit,s)=>{rows.push([name,val+unit,s]);total+=s;max=Math.max(max,s);n++};
+  v.rr!==null?add("呼吸数",v.rr," /分",sc(v.rr,[[8,3],[11,1],[20,0],[24,2],[INF,3]])):miss.push("呼吸数");
+  if(v.sp!==null){let s;if(copd){s=v.sp<=83?3:v.sp<=85?2:v.sp<=87?1:v.sp<=92?0:!o2?0:v.sp<=94?1:v.sp<=96?2:3}else s=sc(v.sp,[[91,3],[93,2],[95,1],[INF,0]]);add("SpO₂"+(copd?"（スケール2）":""),v.sp," %",s)}else miss.push("SpO₂");
+  rows.push(["酸素",o2?"投与中":"室内気",""+(o2?2:0)]);total+=o2?2:0;
+  v.sbp!==null?add("収縮期血圧",v.sbp," mmHg",sc(v.sbp,[[90,3],[100,2],[110,1],[219,0],[INF,3]])):miss.push("血圧");
+  v.hr!==null?add("脈拍",v.hr," /分",sc(v.hr,[[40,3],[50,1],[90,0],[110,1],[130,2],[INF,3]])):miss.push("脈拍");
+  cs!==""?add("意識",CS[$("cs").selectedIndex-1],"",+cs):miss.push("意識");
+  v.bt!==null?add("体温",v.bt," ℃",sc(v.bt,[[35,3],[36,1],[38,0],[39,1],[INF,2]])):miss.push("体温");
+  let nr=null;
+  if(n){
+    if(total>=7)nr=["L4","高リスク（7点以上）","緊急対応。救急要請を行い、高次医療機関への搬送を検討します。持続的なモニタリングが必要です。"];
+    else if(total>=5)nr=["L3","中リスク（5〜6点）","至急の評価。看護師・主治医へ至急連絡し、急性期の評価ができる医師の診察を依頼します。"];
+    else if(max>=3)nr=["L2","1項目で3点","至急の評価。看護師・主治医へ至急連絡します。"];
+    else if(total>=1)nr=["L1","低リスク（1〜4点）","最低4〜6時間ごとに再測定します。看護師が対応を判断します。"];
+    else nr=["L1","低リスク（0点）","最低12時間ごとに再測定します。"]}
+  $("o2out").innerHTML=nr?`<div class="res ${nr[0]}"><h3>合計 ${total} 点：${nr[1]}</h3><p>${nr[2]}</p>${miss.length?`<p class="hint">未入力：${miss.join("、")}（合計は不完全です）</p>`:""}</div>`:'<p class="hint">バイタルを入力すると点数が出ます。</p>';
+  $("tbl").innerHTML=n?"<tr><th>項目</th><th>値</th><th>点</th></tr>"+rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td></tr>`).join("")+`<tr><th colspan=2>合計</th><th>${total}</th></tr>`:"";
+  chip("c2",nr?nr[0]:"L0",nr?total+"点 "+nr[1].replace(/（.*/,""):"未入力");
+  /* BE-FAST */
+  const bf=[...document.querySelectorAll(".bf:checked")].map(e=>e.value);
+  const tm=$("tm").value;
+  let b;
+  if(bf.length)b={cls:"L4",t:"陽性："+bf.map(t=>t[0]).join("・"),h:`<div class="res L4"><h3>BE-FAST：陽性</h3><p>脳卒中の疑いがあります。救急要請を行い、救急隊へ最終健常確認時刻（${tm||"未確認。家族に確認"}）を伝えます。</p><ul class="why">${bf.map(t=>"<li>"+t+"</li>").join("")}</ul></div>`};
+  else b={cls:"L0",t:"未評価",h:'<p class="hint">当てはまる症状がなければ陰性です。確認したら「確認済み・陰性」を押してください。</p><button class="ghost" id="neg" type="button">確認済み・陰性</button>'};
+  if(!bf.length&&neg)b={cls:"L1",t:"陰性",h:`<div class="res L1"><h3>BE-FAST：陰性</h3><p>突然の症状はありません。状態が変わったら再評価します。</p></div>`};
+  $("o3").innerHTML=b.h;chip("c3",b.cls,b.t);
+  const nb=$("neg");if(nb)nb.onclick=()=>{neg=true;calc();setTimeout(()=>go("s4","bg"),250)};
+  last={v,cs,o2,total,n,ab,bf,nr,letters};sbar();
+}
+let neg=false;
+function sbar(){
+  const L=last;if(!L.ab)return;
+  if(!L.ab.length&&!L.n&&!L.bf.length){$("sbar").value="";return}
+  const v=L.v,V=id=>$(id).value.trim(),P=t=>t.replace(/[。.\s]+$/,"")+"。";
+  const emg=L.bf.length||(L.nr&&L.nr[0]==="L4"),mid=L.nr&&(L.nr[0]==="L3"||L.nr[0]==="L2");
+  const tl=[];
+  if(L.bf.length)tl.push("BE-FASTが陽性で、脳卒中が疑われます");
+  if(L.ab.length)tl.push("ABCDEの評価では、"+L.letters.map(k=>({A:"気道",B:"呼吸",C:"循環",D:"中枢神経",E:"外表・体温"})[k]).join("・")+"に問題があります");
+  if(L.n)tl.push("NEWS2は"+L.total+"点で、"+L.nr[1]+"です");
+  const vt=[];
+  if(L.cs!=="")vt.push("意識は"+CS[$("cs").selectedIndex-1].slice(2));
+  if(v.rr!==null)vt.push("呼吸数は"+v.rr+"回");
+  if(v.sp!==null)vt.push("SpO₂は"+v.sp+"%");
+  if(v.sbp!==null)vt.push("収縮期血圧は"+v.sbp);
+  if(v.hr!==null)vt.push("脈拍は"+v.hr+"回");
+  if(v.bt!==null)vt.push("体温は"+v.bt+"度");
+  let S=["お世話になっております。訪問看護ステーションの（名前）です。（利用者）さんの状態が変化しているのでご報告します。"];
+  if(V("ts"))S.push(P(V("ts")));
+  if(tl.length)S.push(P(tl.join("。また、")));
+  if(vt.length)S.push("バイタルは、"+vt.join("、")+"です。");
+  if(L.ab.length)S.push("観察では、"+L.ab.map(t=>t.slice(2)).join("、")+"を認めます。");
+  if(L.bf.length)S.push("BE-FASTでは、"+L.bf.map(t=>t.replace(/^.（.*?）/,"")).join("、")+"がみられ、最終健常確認時刻は"+(V("tm")||"確認中")+"です。");
+  const B=["背景として、"+P(V("bg")||"（年齢・性別・既往・内服を記入）")+"酸素は"+(L.o2?"投与中":"室内気")+"です。"+(V("ot")?P(V("ot")):"")];
+  const A=[V("as")?"私は、"+V("as").replace(/[。.\s]+$/,"")+"と考えています。":"原因は特定できていませんが、"+(emg?"状態は重い可能性があると考えています。":"状態に変化があると考えています。")];
+  const R=["つきましては、"+(emg?"すぐに診察、または救急要請の判断をお願いします。ACP・DNARの確認も必要だと考えています。":mid?"至急、診察や往診が必要かどうか、ご判断をお願いします。":"対応のご指示をお願いします。")+"診察までの間、体位の調整とバイタルの再測定を行います。必要な検査や処置の準備があれば教えてください。診察・指示のあとに、バイタル測定の頻度と、次にご連絡する基準を確認させてください。"];
+  $("sbar").value=[S.join(""),B.join(""),A.join(""),R.join("")].join("\n\n");
+}
+document.addEventListener("input",e=>{const t=e.target;if(t.checked&&t.classList.contains("ok"))document.querySelectorAll(".ab").forEach(x=>{if(x.value[0]===t.dataset.k)x.checked=false});if(t.checked&&t.classList.contains("ab"))document.querySelectorAll(".ok").forEach(x=>{if(x.dataset.k===t.value[0])x.checked=false});if(["bg","ts","ot","as"].includes(e.target.id))sbar();else calc()});
+document.querySelectorAll(".chip").forEach(c=>c.addEventListener("click",()=>$(c.dataset.t).scrollIntoView({behavior:"smooth"})));
+$("reset").addEventListener("click",()=>{neg=false;document.querySelectorAll("input[type=number],input[type=text],textarea").forEach(e=>e.value="");document.querySelectorAll("input[type=checkbox]").forEach(e=>e.checked=false);$("cs").value="";$("o2").value="0";calc();window.scrollTo({top:0,behavior:"smooth"})});
+$("copy").addEventListener("click",async()=>{const t=$("sbar").value;if(!t)return;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch(e){try{$("sbar").select();ok=document.execCommand("copy")}catch(e2){}}
+  $("copy").textContent=ok?"コピーしました":"長押しで選択してコピーしてください";setTimeout(()=>$("copy").textContent="報告文をコピー",2200)});
+function go(id,f){$(id).scrollIntoView({behavior:"smooth",block:"start"});if(f)setTimeout(()=>{const t=$(f);if(t)t.focus({preventScroll:true})},400)}
+const seq=["rr","sp","o2","sbp","hr","bt","cs"],ORD=["A","B","C","D","E"];
+function nxt(id){const i=seq.indexOf(id);if(i===seq.length-1){go("s3");return}const t=$(seq[i+1]);t.scrollIntoView({behavior:"smooth",block:"center"});t.focus({preventScroll:true})}
+function abNext(k){const i=ORD.indexOf(k);if(i<4)go("ab"+ORD[i+1]);else go("s2","rr")}
+let tmr;
+seq.forEach(id=>{const e=$(id),isIn=e.tagName==="INPUT";if(isIn)e.setAttribute("enterkeyhint","next");
+ e.addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();clearTimeout(tmr);nxt(id)}});
+ e.addEventListener("input",()=>{clearTimeout(tmr);if(isIn&&e.value!=="")tmr=setTimeout(()=>nxt(id),2000)});
+ e.addEventListener("blur",()=>clearTimeout(tmr))});
+$("o2").addEventListener("change",()=>nxt("o2"));
+$("cs").addEventListener("change",()=>{if($("cs").value!=="")nxt("cs")});
+document.addEventListener("change",e=>{const t=e.target;if(t.classList.contains("ok")&&t.checked)setTimeout(()=>abNext(t.dataset.k),250)});
+document.querySelectorAll(".nx").forEach(b=>b.addEventListener("click",()=>abNext(b.dataset.k)));
+[["tm",()=>go("s4","bg")],["bg",()=>$("ts").focus()],["ts",()=>$("ot").focus()],["ot",()=>$("as").focus()],["as",()=>$("as").blur()]].forEach(([id,fn])=>{$(id).setAttribute("enterkeyhint",id==="as"?"done":"next");$(id).addEventListener("keydown",ev=>{if(ev.key==="Enter"){ev.preventDefault();fn()}})});
+
+function buildItems(){
+  const it=[],T=(t,o)=>it.push(Object.assign({k:"t",t},o||{})),H1=t=>it.push({k:"h",t});
+  const RED="#b3001b";
+  T("在宅 急変チェック 記録",{size:40,bold:1,gap:6});
+  T("作成日時："+new Date().toLocaleString("ja-JP",{dateStyle:"long",timeStyle:"short"}),{size:23,color:"#555",gap:16});
+  H1("1. ABCDE");
+  const h1=$("o1").querySelector("h3");T(h1?h1.textContent:"ABCDE：未評価",{bold:1,size:27,gap:8});
+  const abAll=[...document.querySelectorAll(".ab:checked")].map(e=>e.value);
+  G.forEach(g=>{
+    const f=abAll.filter(v=>v[0]===g.k).map(v=>v.slice(2)),ok=document.querySelector('.ok[data-k="'+g.k+'"]').checked;
+    T(g.k+"　"+g.n+"：　"+(f.length?"問題あり":ok?"問題なし":"未確認"),{bold:1,size:27,color:f.length?RED:"#111"});
+    f.forEach(x=>T("・"+x,{indent:28}));
+    if(f.length){T("行動",{indent:28,bold:1,size:24,color:RED});g.a.forEach(x=>T("－ "+x,{indent:48,size:23}))}
+    it.push({k:"g",h:12});
+  });
+  H1("2. NEWS2");
+  const rows=[...$("tbl").rows].map(r=>[...r.cells].map(c=>c.textContent.trim()));
+  if(rows.length)rows.forEach((r,i)=>it.push({k:"row",c:r.length===3?r:[r[0],"",r[1]],bold:i===0||i===rows.length-1}));else T("入力なし");
+  it.push({k:"g",h:10});
+  const rh=$("o2out").querySelector("h3");if(rh)T(rh.textContent,{bold:1,size:27});
+  $("o2out").querySelectorAll("p").forEach(p=>T(p.textContent,{size:23,indent:0}));
+  it.push({k:"g",h:12});
+  H1("3. BE-FAST");
+  T(last.bf.length?"陽性（脳卒中の疑い）":neg?"陰性":"未評価",{bold:1,size:27,color:last.bf.length?RED:"#111"});
+  last.bf.forEach(x=>T("・"+x,{indent:28}));
+  T("最終健常確認時刻："+($("tm").value||"未入力"));
+  it.push({k:"g",h:12});
+  H1("4. 報告文（SBAR）");
+  T($("sbar").value||"（未作成）");
+  it.push({k:"g",h:16});
+  T("本記録は診断ではなく、判断を助ける目安です。事業所のマニュアルと主治医の指示、本人の意思（ACP・DNAR）を優先してください。",{size:21,color:"#666"});
+  return it;
+}
+const esc=t=>String(t).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"})[c]);
+function renderHtml(it){
+  let h="",tb=false;const ct=()=>{if(tb){h+="</table>";tb=false}};
+  for(const o of it){
+    if(o.k==="g"){ct();continue}
+    if(o.k==="h"){ct();h+="<h2>"+esc(o.t)+"</h2>";continue}
+    if(o.k==="row"){if(!tb){h+="<table>";tb=true}const g=o.bold?"th":"td";h+="<tr>"+o.c.map(c=>"<"+g+">"+esc(c)+"</"+g+">").join("")+"</tr>";continue}
+    ct();
+    h+='<p style="font-size:'+Math.round((o.size||25)*0.56)+'px;'+(o.bold?"font-weight:700;":"")+(o.color?"color:"+o.color+";":"")+(o.indent?"margin-left:"+Math.round(o.indent/2.2)+"px;":"")+'">'+esc(o.t).replace(/\n/g,"<br>")+"</p>"}
+  ct();return h;
+}
+function openPreview(){
+  const h='<div class="paper">'+renderHtml(buildItems())+"</div>";
+  $("pvb").innerHTML=h;$("pa").innerHTML=h;
+  $("pvm").textContent="Android：送信先を「PDFに保存」にします。iPhone：印刷画面でプレビューを2本指で広げ、共有から「ファイルに保存」を選びます。";
+  $("pv").hidden=false;$("pvb").scrollTop=0;
+}
+["pdf","pdf2"].forEach(id=>$(id).addEventListener("click",openPreview));
+$("pvs").addEventListener("click",()=>{try{window.print()}catch(e){$("pvm").textContent="この環境では印刷できません。ブラウザで開いてください。"}});
+$("pvc").addEventListener("click",()=>{$("pv").hidden=true;$("pvb").innerHTML="";$("pa").innerHTML=""});
+calc();
+</script>
+</body>
+</html>
